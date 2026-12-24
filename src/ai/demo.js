@@ -4,6 +4,7 @@ import meals from "../demo/meals.json" with { type: "json" };
 
 export const demoProvider = (today) => ({
   demo: true,
+  where: "",
   readReceipt: async () => ({ ...structuredClone(reading), date: today }),
   suggestMeals: async (stock) => {
     const have = new Set(stock.map((s) => s.key));

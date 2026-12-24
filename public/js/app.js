@@ -173,7 +173,7 @@ function mealsView() {
     <p>${esc(m.how)}</p></article>`;
   return `<div class="page">
     <div class="sect"><h2>Meal ideas</h2><button type="button" class="btn" data-act="ideas"${!S.reader || !M.house.length ? " disabled" : ""}>${ideas.length ? "New ideas" : "Get ideas"}</button></div>
-    <p class="muted">${S.demo ? "Example ideas bundled with the demo. No AI was called." : S.reader ? "Ideas are written by AI from what is in your house, using the food to eat first. Check food before you eat it." : "Set an AI key to get meal ideas (see the README)."}</p>
+    <p class="muted">${S.demo ? "Example ideas bundled with the demo. No AI was called." : S.reader ? "Ideas are written by AI from what is in your house, using the food to eat first. Check food before you eat it." : esc(S.setupError || "Choose an AI to get meal ideas (see the README).")}</p>
     ${ideas.length ? `<div class="meals">${ideas.map(card).join("")}</div>` : '<p class="empty">No ideas yet.</p>'}
   </div>`;
 }
@@ -202,17 +202,17 @@ function historyView() {
 const fileButton = (label, cls) => `<label class="btn ${cls} filebtn">${label}<input type="file" accept="image/*" id="photo"></label>`;
 
 function addView() {
-  if (reading) return `<div class="page"><div class="card stack" aria-busy="true"><div class="spinner"></div><h2>Reading your receipt…</h2><p class="muted">This can take up to a minute.</p></div></div>`;
+  if (reading) return `<div class="page"><div class="card stack" aria-busy="true"><div class="spinner"></div><h2>Reading your receipt…</h2><p class="muted">${S.where === "Read on your own computer" ? "This can take a few minutes on your own computer." : "This can take up to a minute."}</p></div></div>`;
   if (review) return reviewView();
   const error = addError ? `<p class="warn" role="alert">${esc(addError)}</p>` : "";
-  if (!S.reader) return `<div class="page">${error}<div class="card stack"><h2>No AI key yet</h2><p>To read receipts, add your Anthropic API key as the <code>ANTHROPIC_API_KEY</code> secret. The README shows how.</p></div></div>`;
+  if (!S.reader) return `<div class="page">${error}<div class="card stack"><h2>${S.setupError ? "The AI settings need fixing" : "No AI set up yet"}</h2><p>${esc(S.setupError || "To read receipts, use your own Anthropic API key or an open model. See “Choose your AI” in the README.")}</p></div></div>`;
   return `<div class="page">${error}<div class="card stack">
     <h2>Add a receipt</h2>
     <p class="muted">Lay it flat, in good light, with the whole receipt in the picture. Cover card and loyalty numbers if you like.</p>
     ${fileButton("Take or choose a photo", "primary big")}
     ${S.demo ? `<p class="warn">Demo: whatever photo you pick, you get the saved reading of the sample receipt below. Your photo is not read or sent to any AI.</p>
       <button type="button" class="btn big" data-act="sample">Use the sample receipt</button>
-      <img class="sample" src="/demo/receipt.jpg" alt="Sample receipt from the invented shop Fernleaf Market">` : '<p class="muted small">The photo is sent to Anthropic to be read, with your key. This app does not keep it.</p>'}
+      <img class="sample" src="/demo/receipt.jpg" alt="Sample receipt from the invented shop Fernleaf Market">` : `<p class="muted small" id="where">${esc(S.where)}. This app does not keep the photo.</p>`}
   </div></div>`;
 }
 

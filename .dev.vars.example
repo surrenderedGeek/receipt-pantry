@@ -1,5 +1,17 @@
 # Copy to .dev.vars for local use. Never commit .dev.vars.
 # The household sign-in password. At least 12 characters; the app refuses to serve anything without it.
 APP_PASSWORD=
-# Your own Anthropic API key, used to read receipts and suggest meals. It stays on the server.
+
+# Choose your AI (see the README). Fill in ONE of the two blocks. Keys stay on the server.
+
+# Claude: your own Anthropic API key.
 ANTHROPIC_API_KEY=
+
+# Or an open model on your computer (Ollama shown) or at a hosted OpenAI-compatible service.
+# Remove the "# " from the lines you need.
+# AI_PROVIDER=openai-compatible
+# AI_BASE_URL=http://localhost:11434/v1
+# AI_MODEL=qwen3-vl:8b-instruct
+# AI_API_KEY=
+# AI_MEALS_MODEL=
+# AI_TIMEOUT_SECONDS=300

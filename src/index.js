@@ -94,11 +94,13 @@ const short = (value, max = 80) => String(value ?? "").trim().slice(0, max);
 
 async function api(request, env, url, name) {
   const today = todayIn(env.TIMEZONE);
-  const reader = provider(env, today);
+  const found = provider(env, today);
+  const reader = found && !found.error ? found : null;
+  const setupError = found?.error || "";
 
   if (request.method === "GET" && name === "state") {
     const since = new Date(Date.parse(today) - db.HISTORY_DAYS * 864e5).toISOString().slice(0, 10);
-    const head = JSON.stringify({ today, currency: env.CURRENCY || "EUR", demo: env.DEMO === "1", reader: !!reader });
+    const head = JSON.stringify({ today, currency: env.CURRENCY || "EUR", demo: env.DEMO === "1", reader: !!reader, where: reader?.where || "", setupError });
     return json(`${head.slice(0, -1)},${await db.stateJson(env, since)}}`);
   }
   if (request.method === "GET" && name === "catalog") return json(CATALOG);
@@ -107,7 +109,7 @@ async function api(request, env, url, name) {
   if (request.headers.get("x-pantry") !== "1") throw new HttpError(403, "Forbidden.");
 
   if (name === "read") {
-    if (!reader) throw new HttpError(503, "No AI key is set. Add the ANTHROPIC_API_KEY secret to read receipts (see the README).");
+    if (!reader) throw new HttpError(503, setupError || "No AI is set up, so receipts cannot be read. Set ANTHROPIC_API_KEY or choose an open model: see \"Choose your AI\" in the README.");
     // The body is the photo as base64 text. It is passed on to the reader and not kept.
     const data = await request.text();
     if (data.length > MAX_IMAGE_CHARS) throw new HttpError(413, "That photo is too large.");
@@ -151,7 +153,7 @@ async function api(request, env, url, name) {
   } else if (name === "shopping/remove") {
     await db.removeShopping(env, need(short(body.id), "Which row?"));
   } else if (name === "meals") {
-    if (!reader) throw new HttpError(503, "No AI key is set, so there are no meal ideas.");
+    if (!reader) throw new HttpError(503, setupError || "No AI is set up, so there are no meal ideas. See \"Choose your AI\" in the README.");
     if (!Array.isArray(body.stock) || !body.stock.length) throw new HttpError(400, "There is no food to cook with yet.");
     const stock = body.stock.slice(0, 60).map((s) => ({ key: short(s?.key), name: short(s?.name), daysLeft: Number(s?.daysLeft) || 0 }));
     const ideas = (await reader.suggestMeals(stock)).slice(0, 8).map((m) => ({

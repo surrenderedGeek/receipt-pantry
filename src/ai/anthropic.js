@@ -43,6 +43,7 @@ export function anthropicProvider(env) {
 
   return {
     demo: false,
+    where: URL.canParse(env.ANTHROPIC_BASE_URL) ? `Sent to ${new URL(env.ANTHROPIC_BASE_URL).host}` : "Sent to api.anthropic.com",
     readReceipt: ({ data, mediaType }) =>
       ask(RECEIPT_PROMPT, [
         { type: "image", source: { type: "base64", media_type: mediaType, data } },
