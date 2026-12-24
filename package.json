@@ -1,0 +1,27 @@
+{
+  "name": "receipt-pantry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Photograph a grocery receipt and see what is in your fridge, freezer and cupboard, and what to eat first.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 execute pantry --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute pantry --remote --file=schema.sql",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "wrangler": "4.177.0"
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pantry">
+<title>Receipt Pantry</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="bar">
+  <span class="word">Pantry</span>
+  <nav class="seg" aria-label="Sections">
+    <a href="#home" data-tab="home">In the house</a>
+    <a href="#shop" data-tab="shop">Shopping<span class="count" id="shopcount"></span></a>
+    <a href="#meals" data-tab="meals">Meals</a>
+    <a href="#history" data-tab="history">History</a>
+  </nav>
+  <div class="meta"><a class="btn primary" href="#add" id="addbtn">+ Receipt</a></div>
+</header>
+<p class="demobar" id="demobar" hidden><b>Demo</b> Invented shops and food. No AI is called.
+  <button type="button" class="link" data-act="reset">Start over</button></p>
+<main id="main"><p class="empty">Loading…</p></main>
+<dialog id="dlg" aria-labelledby="dlgtitle" tabindex="-1"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

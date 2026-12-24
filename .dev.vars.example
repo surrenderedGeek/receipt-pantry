@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local use. Never commit .dev.vars.
+# The household sign-in password. At least 12 characters; the app refuses to serve anything without it.
+APP_PASSWORD=
+# Your own Anthropic API key, used to read receipts and suggest meals. It stays on the server.
+ANTHROPIC_API_KEY=
