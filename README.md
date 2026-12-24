@@ -22,7 +22,7 @@ It is a small web app for one household that you host yourself, for your phones 
 You need [Node.js](https://nodejs.org) 22.13 or newer. No AI key and no account.
 
 ```sh
-git clone <this repository> receipt-pantry
+git clone https://github.com/surrenderedGeek/receipt-pantry.git receipt-pantry
 cd receipt-pantry
 node scripts/demo.mjs
 ```
