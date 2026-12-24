@@ -33,6 +33,12 @@ test("demo: replayed reading, eat first, ticks, and at least three shops in By s
   const first = eatFirst(buildItems(state, CATALOG)).map((i) => i.key);
   for (const k of ["green_beans", "tomatoes", "chicken"]) assert.ok(first.includes(k), k + " in eat first: " + first);
 
+  // The story of the demo: chicken is the thing to eat first, and two shops have sold it.
+  assert.equal(first[0], "chicken", "first in eat first: " + first);
+  const chicken = cheapest(historyFor({ k: "chicken", name: "Chicken" }, state.purchases), state.today);
+  assert.equal(chicken.mode, "cheapest");
+  assert.deepEqual(chicken.rows.map((r) => r.shop), ["Fernleaf Market", "Pennybright Grocers"]);
+
   const open = state.shopping.filter((r) => !r.done).map((r) => ({ ...r, cheap: cheapest(historyFor(r, state.purchases), state.today) }));
   const groups = groupByShop(open);
   assert.ok(groups.filter((g) => g.shop).length >= 3, JSON.stringify(groups.map((g) => g.shop)));
@@ -45,7 +51,7 @@ test("demo meal ideas are the bundled ones", async () => {
   await call(env, "/api/meals", JSON.stringify({ stock: [{ key: "mushrooms", name: "Mushrooms", daysLeft: 1 }] }));
   const meals = (await call(env, "/api/state")).body.meals;
   assert.equal(meals.demo, true);
-  assert.equal(meals.ideas[0].name, "Spinach and mushroom omelette");
+  assert.equal(meals.ideas[0].name, "Mushroom and pepper omelette");
 });
 
 test("demo data never replaces real receipts", async () => {

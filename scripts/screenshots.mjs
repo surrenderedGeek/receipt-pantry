@@ -44,7 +44,7 @@ await phone.getByRole("button", { name: "By shop" }).click();
 await frame(phone, 3);
 await phone.getByRole("link", { name: "Meals" }).click();
 await phone.getByRole("button", { name: /ideas/i }).click();
-await phone.getByRole("heading", { name: "Coconut chicken curry" }).waitFor();
+await phone.getByRole("heading", { name: "Chicken curry with rice" }).waitFor();
 await frame(phone, 3);
 
 const concat = list.map((f) => `file '${f.file}'\nduration ${f.seconds}`).join("\n") + `\nfile '${list.at(-1).file}'\n`;

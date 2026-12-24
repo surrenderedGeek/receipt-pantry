@@ -1,17 +1,18 @@
 [
  {
-  "name": "Chicken and green bean stir fry",
-  "minutes": 25,
+  "name": "Chicken curry with rice",
+  "minutes": 40,
   "uses": [
    "chicken",
-   "green_beans",
-   "tomatoes"
+   "tomatoes",
+   "onions",
+   "rice"
   ],
   "extras": [
-   "garlic",
-   "soy sauce"
+   "ginger",
+   "curry powder"
   ],
-  "how": "Brown the chicken in strips. Add the beans and tomatoes with garlic and a splash of soy sauce, and cook until the beans are just tender."
+  "how": "Fry the onions with ginger and curry powder, brown the chicken, then add the tomatoes. Simmer until the chicken is cooked through, with no pink left. Serve with rice."
  },
  {
   "name": "Tomato and green bean pasta",
@@ -28,33 +29,18 @@
   "how": "Boil the pasta and add the beans for the last five minutes. Toss with tomatoes softened in oil and garlic."
  },
  {
-  "name": "Coconut chicken curry",
-  "minutes": 40,
-  "uses": [
-   "chicken",
-   "coconut_milk",
-   "tomatoes",
-   "rice"
-  ],
-  "extras": [
-   "curry powder",
-   "ginger"
-  ],
-  "how": "Fry onion, ginger and curry powder, add the chicken and tomatoes, then simmer in coconut milk. Serve with rice."
- },
- {
-  "name": "Spinach and mushroom omelette",
+  "name": "Mushroom and pepper omelette",
   "minutes": 15,
   "uses": [
-   "spinach",
    "mushrooms",
+   "peppers",
    "eggs"
   ],
   "extras": [
    "butter",
-   "pepper"
+   "chives"
   ],
-  "how": "Fry the mushrooms, wilt the spinach, pour over beaten eggs and fold when just set."
+  "how": "Fry the mushrooms and peppers, pour over beaten eggs and fold when just set."
  },
  {
   "name": "Pak choi fried rice",
