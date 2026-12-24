@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import worker from "../src/index.js";
 import { makeEnv } from "./d1.js";
 import { CATALOG, classify } from "../src/catalog.js";
-import { buildItems, cheapest, eatFirst, groupByShop, historyFor, sumCheck } from "../public/js/logic.js";
+import { buildItems, cheapest, eatFirst, groupByShop, historyFor, isUrgent, sumCheck } from "../public/js/logic.js";
 import reading from "../src/demo/reading.json" with { type: "json" };
 
 const demoEnv = () => makeEnv({ APP_PASSWORD: undefined, ANTHROPIC_API_KEY: "must-not-be-used", ANTHROPIC_BASE_URL: "http://127.0.0.1:1", DEMO: "1" });
@@ -33,11 +33,17 @@ test("demo: replayed reading, eat first, ticks, and at least three shops in By s
   const first = eatFirst(buildItems(state, CATALOG)).map((i) => i.key);
   for (const k of ["green_beans", "tomatoes", "chicken"]) assert.ok(first.includes(k), k + " in eat first: " + first);
 
-  // The story of the demo: chicken is the thing to eat first, and two shops have sold it.
-  assert.equal(first[0], "chicken", "first in eat first: " + first);
-  const chicken = cheapest(historyFor({ k: "chicken", name: "Chicken" }, state.purchases), state.today);
-  assert.equal(chicken.mode, "cheapest");
-  assert.deepEqual(chicken.rows.map((r) => r.shop), ["Fernleaf Market", "Pennybright Grocers"]);
+  // The story of the demo: spinach from an earlier shop must be eaten now, and two shops have sold it.
+  const eat = eatFirst(buildItems(state, CATALOG));
+  assert.equal(first[0], "spinach", "first in eat first: " + first);
+  assert.equal(eat[0].status.left, 1);
+  assert.equal(isUrgent(eat[0]), true);
+  assert.ok(!read.lines.some((l) => /spinach/i.test(l.name ?? "")), "spinach is not on the sample receipt");
+  for (const [k, name] of [["spinach", "Spinach"], ["chicken", "Chicken"]]) {
+    const price = cheapest(historyFor({ k, name }, state.purchases), state.today);
+    assert.equal(price.mode, "cheapest", k);
+    assert.deepEqual(price.rows.map((r) => r.shop), ["Fernleaf Market", "Pennybright Grocers"], k);
+  }
 
   const open = state.shopping.filter((r) => !r.done).map((r) => ({ ...r, cheap: cheapest(historyFor(r, state.purchases), state.today) }));
   const groups = groupByShop(open);

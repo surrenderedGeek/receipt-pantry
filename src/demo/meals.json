@@ -1,10 +1,10 @@
 [
  {
-  "name": "Chicken curry with rice",
+  "name": "Chicken and spinach curry with rice",
   "minutes": 40,
   "uses": [
+   "spinach",
    "chicken",
-   "tomatoes",
    "onions",
    "rice"
   ],
@@ -12,7 +12,7 @@
    "ginger",
    "curry powder"
   ],
-  "how": "Fry the onions with ginger and curry powder, brown the chicken, then add the tomatoes. Simmer until the chicken is cooked through, with no pink left. Serve with rice."
+  "how": "Fry the onions with ginger and curry powder, then brown the chicken. Add a splash of water and simmer until the chicken is cooked through, with no pink left. Stir in the spinach at the end, just until it wilts. Serve with rice."
  },
  {
   "name": "Tomato and green bean pasta",

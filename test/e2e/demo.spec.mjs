@@ -30,38 +30,38 @@ test("demo: from a receipt photo to the shopping list", async ({ page }) => {
   await page.getByRole("button", { name: "Save to the pantry" }).click();
   await expect(page.getByRole("status")).toContainText("Ticked off your list: Milk, Tomatoes, Chicken");
   const fridge = page.locator('[data-zone="fridge"]');
-  for (const name of ["Green beans", "Tomatoes", "Chicken", "Pak choi"]) await expect(fridge.getByText(name, { exact: true })).toBeVisible();
+  for (const name of ["Spinach", "Green beans", "Tomatoes", "Chicken", "Pak choi"]) await expect(fridge.getByText(name, { exact: true })).toBeVisible();
   const first = page.getByRole("region", { name: "Eat first" });
-  await expect(first.getByRole("button").first()).toHaveAccessibleName(/^Chicken,/);
-  await expect(page.locator(".tonight h3")).toHaveText("Chicken curry with rice");
+  await expect(first.getByRole("button").first()).toHaveAccessibleName(/^Spinach, about 1 day left/);
+  await expect(page.locator(".tonight h3")).toHaveText("Chicken and spinach curry with rice");
 
   await page.getByRole("link", { name: "Meals" }).click();
-  await expect(page.locator(".meal h3").first()).toHaveText("Chicken curry with rice");
+  await expect(page.locator(".meal h3").first()).toHaveText("Chicken and spinach curry with rice");
   await page.getByRole("link", { name: "In the house" }).click();
 
-  await fridge.getByRole("button", { name: /^Chicken/ }).click();
+  await fridge.getByRole("button", { name: /^Spinach/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Finished", exact: true }).click();
-  await expect(fridge.getByText("Chicken", { exact: true })).toHaveCount(0);
+  await expect(fridge.getByText("Spinach", { exact: true })).toHaveCount(0);
 
-  await page.getByRole("button", { name: "Add Chicken to the shopping list" }).click();
+  await page.getByRole("button", { name: "Add Spinach to the shopping list" }).click();
   await page.getByRole("link", { name: /Shopping/ }).click();
-  await expect(page.locator("#list .li:not(.done)").filter({ hasText: "Chicken" })).toBeVisible();
+  await expect(page.locator("#list .li:not(.done)").filter({ hasText: "Spinach" })).toBeVisible();
 
   await page.getByRole("button", { name: "By shop" }).click();
   for (const shop of ["Fernleaf Market", "Pennybright Grocers", "Quillmoor Foods"]) await expect(page.getByRole("heading", { name: shop })).toBeVisible();
   await expect(page.getByRole("heading", { name: "No price yet" })).toBeVisible();
-  await expect(page.locator("#list .li:not(.done)").filter({ hasText: "Chicken" })).toContainText("Cheapest: Fernleaf Market €9.90/kg (Pennybright Grocers €12.00/kg)");
+  await expect(page.locator("#list .li:not(.done)").filter({ hasText: "Spinach" })).toContainText("Cheapest: Fernleaf Market €1.45 (Pennybright Grocers €1.60)");
   await page.reload();
   await expect(page.getByRole("heading", { name: "No price yet" })).toBeVisible();
   await page.getByRole("checkbox", { name: "Coffee bought" }).click();
   await expect(page.getByRole("checkbox", { name: "Coffee bought" })).toHaveAttribute("aria-checked", "true");
 
   await page.getByRole("link", { name: "History" }).click();
-  await expect(page.locator("#finished")).toContainText("Chicken");
+  await expect(page.locator("#finished")).toContainText("Spinach");
   await page.getByRole("link", { name: "Meals" }).click();
   await page.getByRole("button", { name: /ideas/i }).click();
   await expect(page.getByText("Example ideas bundled with the demo")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Chicken curry with rice" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Chicken and spinach curry with rice" })).toBeVisible();
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
